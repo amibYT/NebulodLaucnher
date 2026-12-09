@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NebulodLauncher • Cliente Oficial</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root {
+      --bg: #060913;
+      --bg-soft: #0b1120;
+      --card: #0f172a;
+      --card-hover: #141f38;
+      --border: #1e293b;
+      --primary: #38bdf8;
+      --primary-hover: #0ea5e9;
+      --discord: #5865F2;
+      --discord-hover: #4752C4;
+      --green: #10b981;
+      --purple: #a855f7;
+      --gold: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(6, 9, 19, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.3px;
+      cursor: pointer;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.35));
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .nav-cta {
+      background: var(--primary);
+      color: #04101d;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-left: 6px;
+    }
+
+    .nav-cta:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    /* VISTAS */
+    main {
+      flex: 1;
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 60px 6%;
+    }
+
+    /* HERO INICIO */
+    .hero {
+      text-align: center;
+      padding: 75px 6% 70px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.18), transparent 55%),
+        radial-gradient(circle at 80% 30%, rgba(88, 101, 242, 0.12), transparent 45%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .hero-logo {
+      width: 132px;
+      height: 132px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 26px rgba(56, 189, 248, 0.45));
+      transition: transform 0.3s ease;
+    }
+
+    .hero-logo:hover {
+      transform: scale(1.05);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--primary);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 34px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #04101d;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      box-shadow: 0 8px 25px rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-discord {
+      background: var(--discord);
+      color: #ffffff;
+      border: none;
+      padding: 15px 28px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .btn-discord:hover {
+      background: var(--discord-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 15px 26px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      background: var(--card-hover);
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 50px;
+      max-width: 850px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .stat-box {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+
+    .stat-box span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* SECCIONES */
+    .section-head {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-head h2 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* COSMÉTICOS */
+    .cosmetics-banner {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(168, 85, 247, 0.14));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 18px;
+      padding: 32px;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cosmetics-banner h2 {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .cosmetics-banner p {
+      color: var(--muted);
+      max-width: 560px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--primary);
+      color: #04101d;
+      border-color: var(--primary);
+    }
+
+    .cosmetics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 22px;
+    }
+
+    .cosmetic-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cosmetic-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .cosmetic-stage {
+      height: 190px;
+      background: radial-gradient(circle at center, #16223d 0%, #090e1a 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cosmetic-stage img {
+      max-width: 130px;
+      max-height: 130px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.6));
+      transition: transform 0.3s;
+    }
+
+    .cosmetic-card:hover .cosmetic-stage img {
+      transform: scale(1.08);
+    }
+
+    .fallback-emoji {
+      font-size: 3.4rem;
+    }
+
+    .tag-rarity {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .rarity-legendary { background: rgba(245, 158, 11, 0.2); color: var(--gold); border: 1px solid rgba(245, 158, 11, 0.4); }
+    .rarity-epic { background: rgba(168, 85, 247, 0.2); color: var(--purple); border: 1px solid rgba(168, 85, 247, 0.4); }
+    .rarity-rare { background: rgba(56, 189, 248, 0.2); color: var(--primary); border: 1px solid rgba(56, 189, 248, 0.4); }
+
+    .tag-price {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(16, 185, 129, 0.18);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .cosmetic-info {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cosmetic-info h3 {
+      font-size: 1.12rem;
+      margin-bottom: 6px;
+    }
+
+    .cosmetic-info p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
+
+    .btn-equip {
+      width: 100%;
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid #334155;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-equip:hover {
+      background: var(--primary);
+      color: #04101d;
+      border-color: var(--primary);
+    }
+
+
+    /* PRECIOS DE COSMÉTICOS */
+    .tag-price {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    /* NAVIDAD 2026 Y RECOMPENSAS DIARIAS */
+    .christmas-hero {
+      text-align: center;
+      padding: 42px 28px;
+      margin-bottom: 30px;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.18), transparent 58%),
+        linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(20, 31, 56, 0.9));
+    }
+
+    .christmas-hero h2 {
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      margin-bottom: 10px;
+    }
+
+    .christmas-hero p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .daily-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .daily-stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .daily-stat strong {
+      display: block;
+      color: var(--primary);
+      font-size: 1.45rem;
+      margin-bottom: 4px;
+    }
+
+    .daily-stat span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .daily-rewards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 13px;
+    }
+
+    .daily-reward {
+      min-height: 132px;
+      padding: 16px 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .daily-reward.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.12);
+    }
+
+    .daily-reward.claimed {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.07);
+    }
+
+    .daily-reward .reward-icon {
+      font-size: 1.8rem;
+    }
+
+    .daily-reward strong {
+      font-size: 0.95rem;
+    }
+
+    .daily-reward span {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .daily-actions {
+      text-align: center;
+      margin-top: 26px;
+    }
+
+    .daily-message {
+      color: var(--muted);
+      margin-top: 13px;
+      min-height: 24px;
+      line-height: 1.5;
+    }
+
+    .daily-claim:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .christmas-items {
+      margin-top: 48px;
+    }
+
+    .christmas-items .section-head {
+      margin-bottom: 24px;
+    }
+
+
+    /* CUENTAS Y CANJES */
+    .account-wrap { max-width: 760px; margin: 0 auto; }
+    .account-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 26px; margin-bottom: 18px; }
+    .account-card h2, .account-card h3 { margin-bottom: 12px; }
+    .account-form { display: grid; gap: 12px; }
+    .account-form input { width: 100%; padding: 13px 14px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text); font-size: 1rem; }
+    .account-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .account-note { color: var(--muted); line-height: 1.5; font-size: .9rem; margin-top: 12px; }
+    .account-status { min-height: 24px; color: var(--muted); margin-top: 12px; line-height: 1.5; }
+    .account-row { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--border); }
+    .account-row:last-child { border-bottom:0; }
+    .small-action { border:1px solid var(--border); color:var(--primary); background:transparent; border-radius:8px; padding:8px 12px; cursor:pointer; font-weight:700; }
+    .small-action:disabled { opacity:.5; cursor:not-allowed; }
+    .admin-ticket { background:var(--bg-soft); border:1px solid var(--border); border-radius:10px; padding:14px; margin:10px 0; }
+    .hidden { display:none !important; }
+
+    /* DISCORD & DESCARGAS */
+    .panel-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 40px;
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .panel-box h2 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .panel-box p {
+      color: var(--muted);
+      margin-bottom: 26px;
+      line-height: 1.6;
+    }
+
+    .req-list {
+      text-align: left;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      font-size: 0.9rem;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 420px;
+      width: 100%;
+      padding: 28px;
+      text-align: center;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 26px 6%;
+      color: var(--muted);
+      font-size: 0.88rem;
+      background: var(--bg-soft);
+    }
+
+    @media (max-width: 680px) {
+      header {
+        justify-content: center;
+      }
+      nav {
+        justify-content: center;
+      }
+      .hero-logo {
+        width: 104px;
+        height: 104px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR -->
+  <header>
+    <div class="brand" onclick="showView('inicio')">
+      <img src="logo.png" alt="NebulodLauncher" />
+      <span>NebulodLauncher</span>
+    </div>
+    <nav>
+      <button class="nav-btn active" data-view="inicio" onclick="showView('inicio')">Inicio</button>
+      <button class="nav-btn" data-view="funciones" onclick="showView('funciones')">Funciones</button>
+      <button class="nav-btn" data-view="cosmeticos" onclick="showView('cosmeticos')">Cosméticos</button>
+      <button class="nav-btn" data-view="navidad" onclick="showView('navidad')">Navidad 2026</button>
+      <button class="nav-btn" data-view="discord" onclick="showView('discord')">Discord</button>
+      <button class="nav-btn" data-view="cuenta" onclick="showView('cuenta')">Mi cuenta</button>
+      <button class="nav-cta" onclick="showView('descargar')">Descargar</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- VISTA 1: INICIO -->
+    <section id="view-inicio" class="view active">
+      <div class="hero">
+        <div class="hero-logo-wrap">
+          <img src="logo.png" alt="Logo Grande NebulodLauncher" class="hero-logo" />
+        </div>
+        <div class="pill">✦ Lanzamiento Página Oficial</div>
+        <h1>Mejora Tu Rendimiento con <span>NebulodLauncher</span></h1>
+        <p>
+          Cliente optimizado para Minecraft con mayor rendimiento, mods esenciales listos para jugar y cosméticos visuales exclusivos para destacar en tus servidores.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="showView('descargar')">↓ Descargar Launcher</button>
+          <button class="btn-outline" onclick="showView('cosmeticos')">Ver Cosméticos</button>
+          <button class="btn-discord" onclick="showView('discord')">Unirse a Discord</button>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat-box">
+            <strong>+FPS</strong>
+            <span>Optimización de recursos</span>
+          </div>
+          <div class="stat-box">
+            <strong>Cosméticos</strong>
+            <span>Catálogo en expansión</span>
+          </div>
+          <div class="stat-box">
+            <strong>Seguro</strong>
+            <span>Login oficial Microsoft</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 2: FUNCIONES -->
+    <section id="view-funciones" class="view">
+      <div class="container">
+        <div class="section-head">
+          <h2>Funciones Principales</h2>
+          <p>Todo lo que necesitas en un cliente limpio, rápido y sin configuraciones complicadas.</p>
+        </div>
+        <div class="grid-3">
+          <div class="feature-card">
+            <div class="icon-box">⚡</div>
+            <h3>Boost de FPS</h3>
+            <p>Ajustes inteligentes de memoria y renderizado para mantener partidas estables en PvP, Survival y minijuegos.</p>
+          </div>
+          <div class="feature-card">
+            <div class="icon-box">🧩</div>
+            <h3>Mods Integrados</h3>
+            <p>ToggleSprint, Keystrokes, ArmorStatus, Zoom y más utilidades listas desde el primer inicio.</p>
+          </div>
+          <div class="feature-card">
+            <div class="icon-box">🎨</div>
+            <h3>Personalización Visual</h3>
+            <p>Personaliza tu experiencia con alas, bandanas y mascotas visibles para otros jugadores que utilicen NebulodLauncher.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 3: COSMÉTICOS (INTERFAZ DEDICADA) -->
+    <section id="view-cosmeticos" class="view">
+      <div class="container">
+        <div class="cosmetics-banner">
+          <div>
+            <h2>Catálogo de Cosméticos</h2>
+            <p>Explora los accesorios visuales disponibles en el launcher. Filtra por categoría y revisa cada diseño antes de equiparlo.</p>
+          </div>
+          <button class="btn-primary" onclick="showView('descargar')">Usar en el Launcher</button>
+        </div>
+
+        <div class="filter-tabs">
+          <button class="filter-btn active" onclick="filterCosmetics('todos', this)">Todos</button>
+          <button class="filter-btn" onclick="filterCosmetics('alas', this)">Alas</button>
+          <button class="filter-btn" onclick="filterCosmetics('bandanas', this)">Bandanas</button>
+          <button class="filter-btn" onclick="filterCosmetics('pets', this)">Pets</button>
+        </div>
+
+        <div class="cosmetics-grid" id="cosmeticsGrid">
+          <article class="cosmetic-card" data-cat="alas">
+            <div class="cosmetic-stage">
+              <span class="tag-price">$2.99 USD</span>
+              <img src="alas.png" alt="Alas Nebulosa" onerror="handleImgFallback(this, '🦋')" />
+            </div>
+            <div class="cosmetic-info">
+              <div>
+                <h3>Alas Nebulosa</h3>
+                <p>Alas de energía celeste con estela suave al moverte por el mapa.</p>
+              </div>
+              <button class="btn-equip" onclick="openModal('Alas Nebulosa', '$2.99 USD', 'Alas de energía celeste con estela suave al moverte por el mapa.')">Ver detalle</button>
+            </div>
+          </article>
+
+          <article class="cosmetic-card" data-cat="bandanas">
+            <div class="cosmetic-stage">
+              <span class="tag-price">$2.99 USD</span>
+              <img src="bandana.png" alt="Bandana Shadow" onerror="handleImgFallback(this, '🎭')" />
+            </div>
+            <div class="cosmetic-info">
+              <div>
+                <h3>Bandana Shadow</h3>
+                <p>Detalle táctico frontal ideal para combates intensos y clips de PvP.</p>
+              </div>
+              <button class="btn-equip" onclick="openModal('Bandana Shadow', '$2.99 USD', 'Detalle táctico frontal ideal para combates intensos y clips de PvP.')">Ver detalle</button>
+            </div>
+          </article>
+
+          <article class="cosmetic-card" data-cat="pets">
+            <div class="cosmetic-stage">
+              <span class="tag-price">$4.99 USD</span>
+              <img src="pets.png" alt="Pets" onerror="handleImgFallback(this, '🐾')" />
+            </div>
+            <div class="cosmetic-info">
+              <div>
+                <h3>Pets</h3>
+                <p>Compañeros para darle un toque especial a tus partidas.</p>
+              </div>
+              <button class="btn-equip" onclick="openModal('Pets', '$4.99 USD', 'Compañeros para darle un toque especial a tus partidas.')">Ver detalle</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 4: NAVIDAD 2026 -->
+    <section id="view-navidad" class="view">
+      <div class="container">
+        <div class="christmas-hero">
+          <div class="pill">🎄 Evento especial</div>
+          <h2>Navidad 2026</h2>
+          <p>Entra cada día para conseguir coins y desbloquear regalos especiales. ¡Hay recompensas sorpresa durante el evento!</p>
+        </div>
+
+        <div class="daily-summary">
+          <div class="daily-stat">
+            <strong id="coinBalance">0</strong>
+            <span>Coins disponibles</span>
+          </div>
+          <div class="daily-stat">
+            <strong id="dailyProgress">Día 1 de 25</strong>
+            <span>Progreso de recompensas</span>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h2>🎁 Recompensas diarias</h2>
+          <p>Reclama una recompensa por día. El día 1 recibirás 10 coins y los demás días normales recibirás 15 coins.</p>
+        </div>
+
+        <div class="daily-rewards-grid" id="dailyRewardsGrid"></div>
+
+        <div class="daily-actions">
+          <button class="btn-primary daily-claim" id="claimDailyBtn" onclick="claimDailyReward()">🎁 Reclamar recompensa</button>
+          <p class="daily-message" id="dailyMessage" aria-live="polite">Inicia sesión para guardar tus recompensas en tu cuenta.</p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- VISTA: CUENTA DE USUARIO -->
+    <section id="view-cuenta" class="view">
+      <div class="container account-wrap">
+        <div class="section-head"><h2>Mi cuenta NebulodLauncher</h2><p>Registra tu cuenta para guardar tus coins, recompensas y solicitudes de canje.</p></div>
+        <div id="authPanel" class="account-card">
+          <h2>Iniciar sesión o registrarse</h2>
+          <form class="account-form" onsubmit="signInOrSignUp(event)">
+            <input id="authEmail" type="email" autocomplete="email" placeholder="Tu correo electrónico" required />
+            <input id="authPassword" type="password" autocomplete="current-password" placeholder="Contraseña (mínimo 8 caracteres)" minlength="8" required />
+            <input id="authUsername" type="text" autocomplete="nickname" placeholder="Nombre de usuario (solo al registrarte)" maxlength="24" />
+            <div class="account-actions">
+              <button class="btn-primary" type="submit" id="authSubmit">Iniciar sesión</button>
+              <button class="small-action" type="button" onclick="setAuthMode('signup')">Crear cuenta</button>
+              <button class="small-action" type="button" onclick="setAuthMode('signin')">Ya tengo cuenta</button>
+            </div>
+          </form>
+          <p class="account-note">Al registrarte, puede que recibas un correo para confirmar tu dirección antes de iniciar sesión.</p>
+          <p id="authMessage" class="account-status" aria-live="polite"></p>
+        </div>
+        <div id="profilePanel" class="hidden">
+          <div class="account-card">
+            <div class="account-row"><div><h2 id="profileUsername">Usuario</h2><p id="profileEmail" class="account-note"></p></div><button class="small-action" onclick="signOutUser()">Cerrar sesión</button></div>
+            <div class="daily-summary" style="margin-top:18px;margin-bottom:0">
+              <div class="daily-stat"><strong id="accountCoins">0</strong><span>Coins disponibles</span></div>
+              <div class="daily-stat"><strong id="accountProgress">Día 1 de 25</strong><span>Progreso del evento</span></div>
+            </div>
+          </div>
+          <div class="account-card"><h3>Mis recompensas especiales</h3><div id="inventoryList"><p class="account-note">Todavía no tienes recompensas especiales.</p></div></div>
+          <div class="account-card"><h3>Mis solicitudes de canje</h3><div id="myTickets"><p class="account-note">Aún no has solicitado ningún canje.</p></div></div>
+          <div id="adminPanel" class="account-card hidden"><h3>Panel de administración · Tickets</h3><p class="account-note">Solo visible para cuentas autorizadas por el administrador.</p><div id="adminTickets"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 5: DISCORD -->
+    <section id="view-discord" class="view">
+      <div class="container">
+        <div class="panel-box">
+          <div class="hero-logo-wrap">
+            <img src="logo.png" alt="NebulodLauncher" class="hero-logo" />
+          </div>
+          <h2>Comunidad Oficial en Discord</h2>
+          <p>
+            Entra al servidor de NebulodLauncher para recibir parches, reportar errores, sugerir nuevos cosméticos y jugar con la comunidad.
+          </p>
+          <!-- REEMPLAZA "#" CON TU INVITACIÓN DE DISCORD -->
+          <a href="#" target="_blank" rel="noopener" class="btn-discord">Entrar al Servidor de Discord</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 6: DESCARGAR -->
+    <section id="view-descargar" class="view">
+      <div class="container">
+        <div class="panel-box">
+          <div class="hero-logo-wrap">
+            <img src="logo.png" alt="NebulodLauncher" class="hero-logo" />
+          </div>
+          <h2>Descargar NebulodLauncher</h2>
+          <p>
+            Instala NebulodLauncher y empieza a jugar en segundos. Cuando publiques tu instalador en GitHub Releases, pega el enlace directo en el botón de abajo.
+          </p>
+          <!-- REEMPLAZA "#" CON EL ENLACE DE TU INSTALADOR EN RELEASES -->
+          <a href="#" class="btn-primary">↓ Descargar Instalador</a>
+
+          <div class="req-list">
+            <div><strong>Sistema:</strong> Windows 10 / 11 (64-bit)</div>
+            <div><strong>Java:</strong> Compatible con Java 17 / 21</div>
+            <div><strong>Cuenta:</strong> Sesión oficial de Minecraft</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DE COSMÉTICO -->
+  <div class="modal-backdrop" id="cosmeticModal" onclick="closeModalBackdrop(event)">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <h3 id="modalTitle" style="font-size: 1.4rem; margin-bottom: 6px;"></h3>
+      <div id="modalMeta" style="color: var(--primary); font-size: 0.9rem; font-weight: 700; margin-bottom: 14px;"></div>
+      <p id="modalDesc" style="color: var(--muted); font-size: 0.95rem; margin-bottom: 22px; line-height: 1.5;"></p>
+      <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="closeModal(); showView('descargar');">
+        Abrir en el Launcher
+      </button>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 NebulodLauncher • Sitio oficial del proyecto. No afiliado a Mojang AB ni Microsoft.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // CONFIGURA ESTOS DOS VALORES CON LOS DATOS PUBLICOS DE TU PROYECTO SUPABASE.
+    // Nunca pegues aquí la clave service_role.
+    const SUPABASE_URL = 'https://mjrffweepqsydpknkacs.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_AmKmVQiHe__BKCWH-eGNKQ_088zzlyR';
+    const supabaseConfigured = SUPABASE_URL.startsWith('https://') &&
+      !SUPABASE_URL.includes('PEGA_AQUI') && !SUPABASE_ANON_KEY.includes('PEGA_AQUI');
+    const supabaseClient = supabaseConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+    let currentUser = null;
+    let currentProfile = null;
+    let authMode = 'signin';
+
+    function showView(viewName) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('view-' + viewName);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewName);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterCosmetics(category, btnEl) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      document.querySelectorAll('.cosmetic-card').forEach(card => {
+        const match = category === 'todos' || card.dataset.cat === category;
+        card.style.display = match ? 'flex' : 'none';
+      });
+    }
+
+
+    // CUENTAS, RECOMPENSAS Y CANJES CON SUPABASE
+    const DAILY_TOTAL = 25;
+    const SPECIAL_REWARDS = { bandana_navidad: 'Bandana navideña', gorro_navideno: 'Gorro navideño', pet_navidena: 'Pet navideña' };
+
+    function getDailyReward(day) {
+      if (day === 14) return { label: '¡Recompensa sorpresa!', icon: '🎁', type: 'item', code: 'bandana_navidad' };
+      if (day === 19) return { label: '¡Recompensa sorpresa!', icon: '🎁', type: 'item', code: 'gorro_navideno' };
+      if (day === 25) return { label: '¡Recompensa sorpresa!', icon: '🎁', type: 'item', code: 'pet_navidena' };
+      return { label: day === 1 ? '10 coins' : '15 coins', icon: '🪙', type: 'coins', amount: day === 1 ? 10 : 15 };
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const input = document.getElementById('authUsername');
+      input.classList.toggle('hidden', mode !== 'signup');
+      input.required = mode === 'signup';
+      document.getElementById('authSubmit').textContent = mode === 'signup' ? 'Crear cuenta' : 'Iniciar sesión';
+      document.getElementById('authMessage').textContent = '';
+    }
+
+    async function signInOrSignUp(event) {
+      event.preventDefault();
+      const message = document.getElementById('authMessage');
+      if (!supabaseClient) { message.textContent = 'Falta configurar Supabase. Sigue los pasos del archivo SQL y pega la URL y la clave pública en el código.'; return; }
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+      const username = document.getElementById('authUsername').value.trim();
+      const submit = document.getElementById('authSubmit');
+      submit.disabled = true; message.textContent = 'Conectando...';
+      try {
+        if (authMode === 'signup') {
+          if (username.length < 3) throw new Error('El nombre de usuario debe tener al menos 3 caracteres.');
+          const { data, error } = await supabaseClient.auth.signUp({ email, password, options: { data: { username } } });
+          if (error) throw error;
+          message.textContent = data.session ? '¡Cuenta creada! Ya puedes usar tus recompensas.' : 'Cuenta creada. Revisa tu correo para confirmar la dirección y luego inicia sesión.';
+          if (data.session) await refreshAccount();
+        } else {
+          const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          message.textContent = 'Sesión iniciada correctamente.'; await refreshAccount();
+        }
+      } catch (error) { message.textContent = error.message || 'No se pudo completar la operación.'; }
+      finally { submit.disabled = false; }
+    }
+
+    async function signOutUser() {
+      if (!supabaseClient) return;
+      const { error } = await supabaseClient.auth.signOut();
+      if (error) { alert(error.message); return; }
+      currentUser = null; currentProfile = null; document.getElementById('adminPanel').classList.add('hidden');
+      updateAuthPanels(); await renderDailyRewards();
+    }
+
+    function updateAuthPanels() {
+      document.getElementById('authPanel').classList.toggle('hidden', !!currentUser);
+      document.getElementById('profilePanel').classList.toggle('hidden', !currentUser);
+      if (currentUser) {
+        document.getElementById('profileUsername').textContent = currentProfile?.username || currentUser.user_metadata?.username || 'Usuario';
+        document.getElementById('profileEmail').textContent = currentUser.email || '';
+        document.getElementById('accountCoins').textContent = currentProfile?.coins ?? 0;
+        document.getElementById('accountProgress').textContent = currentProfile?.next_day > DAILY_TOTAL ? '¡Completado!' : `Día ${currentProfile?.next_day || 1} de 25`;
+        document.getElementById('adminPanel').classList.toggle('hidden', !currentProfile?.is_admin);
+      }
+    }
+
+    async function refreshAccount() {
+      if (!supabaseClient) return;
+      const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+      if (userError) throw userError;
+      currentUser = user;
+      if (!user) { currentProfile = null; updateAuthPanels(); await renderDailyRewards(); return; }
+      const { data: profile, error } = await supabaseClient.from('profiles')
+        .select('username, coins, next_day, last_claim_date, is_admin').eq('id', user.id).single();
+      if (error) throw error;
+      currentProfile = profile; updateAuthPanels(); await renderDailyRewards(); await loadInventoryAndTickets();
+      if (profile.is_admin) await loadAdminTickets();
+    }
+
+    function getNicaraguaEventDay() {
+      const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Managua', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+      const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+      if (values.year !== '2026' || values.month !== '12') return 0;
+      return Math.min(25, Number(values.day));
+    }
+
+    async function renderDailyRewards() {
+      const grid = document.getElementById('dailyRewardsGrid'); if (!grid) return;
+      grid.innerHTML = '';
+      const eventDay = getNicaraguaEventDay();
+      let claimedDays = new Set();
+      if (currentUser && supabaseClient) {
+        const { data, error } = await supabaseClient.from('reward_claims').select('day_number').eq('user_id', currentUser.id);
+        if (!error) claimedDays = new Set((data || []).map(row => Number(row.day_number)));
+      }
+      for (let day = 1; day <= DAILY_TOTAL; day++) {
+        const reward = getDailyReward(day), card = document.createElement('div'); card.className = 'daily-reward';
+        const claimed = claimedDays.has(day);
+        const expired = eventDay > 0 && day < eventDay && !claimed;
+        const locked = eventDay === 0 || day > eventDay;
+        if (claimed) card.classList.add('claimed');
+        else if (day === eventDay) card.classList.add('current');
+        const icon = document.createElement('div'); icon.className = 'reward-icon';
+        icon.textContent = claimed ? '✅' : expired ? '⌛' : locked ? '🔒' : reward.icon;
+        const title = document.createElement('strong'); title.textContent = `Día ${day}`;
+        const description = document.createElement('span');
+        description.textContent = claimed ? 'Reclamado' : expired ? 'Perdido' : locked ? (eventDay === 0 ? 'Evento no disponible' : 'Próximamente') : reward.label;
+        card.append(icon, title, description); grid.appendChild(card);
+      }
+      document.getElementById('coinBalance').textContent = currentProfile?.coins ?? (currentUser ? '0' : '—');
+      document.getElementById('dailyProgress').textContent = eventDay ? `Día ${eventDay} de 25` : 'Evento finalizado';
+      const alreadyClaimed = eventDay > 0 && claimedDays.has(eventDay);
+      const button = document.getElementById('claimDailyBtn');
+      button.disabled = !currentUser || !supabaseClient || eventDay === 0 || alreadyClaimed;
+      button.textContent = !currentUser ? 'Inicia sesión para reclamar' : eventDay === 0 ? '🎄 Evento no disponible' : alreadyClaimed ? '✓ Recompensa reclamada hoy' : '🎁 Reclamar recompensa';
+      const message = document.getElementById('dailyMessage');
+      message.textContent = !currentUser ? 'Inicia sesión en «Mi cuenta» para guardar tus recompensas.' : eventDay === 0 ? 'El evento estará disponible del 1 al 25 de diciembre de 2026.' : alreadyClaimed ? 'Ya reclamaste la recompensa de hoy. Vuelve mañana.' : `Hoy está disponible únicamente la recompensa del día ${eventDay}. Los días anteriores no reclamados se pierden.`;
+    }
+
+    async function claimDailyReward() {
+      const message = document.getElementById('dailyMessage');
+      if (!currentUser || !supabaseClient) { message.textContent = 'Primero inicia sesión en «Mi cuenta».'; return; }
+      const button = document.getElementById('claimDailyBtn'); button.disabled = true; message.textContent = 'Guardando tu recompensa...';
+      const { data, error } = await supabaseClient.rpc('claim_daily_reward');
+      if (error) { message.textContent = error.message || 'No se pudo reclamar la recompensa.'; button.disabled = false; return; }
+      await refreshAccount();
+      message.textContent = data.reward_type === 'coins' ? `¡Recompensa recibida! Has ganado ${data.amount} coins.` : '¡Felicidades! Has desbloqueado una recompensa sorpresa.';
+    }
+
+    async function loadInventoryAndTickets() {
+      if (!currentUser || !supabaseClient) return;
+      const [claimsResult, ticketsResult] = await Promise.all([
+        supabaseClient.from('reward_claims').select('reward_code, day_number, claimed_at').eq('user_id', currentUser.id).eq('reward_type', 'item').order('day_number'),
+        supabaseClient.from('redemption_tickets').select('id, reward_code, status, created_at').eq('user_id', currentUser.id).order('created_at', { ascending: false })
+      ]);
+      if (claimsResult.error || ticketsResult.error) { document.getElementById('inventoryList').textContent = 'No se pudieron cargar tus recompensas.'; return; }
+      const claims = claimsResult.data || [], tickets = ticketsResult.data || [], ticketByReward = new Map(tickets.map(t => [t.reward_code, t]));
+      const inventory = document.getElementById('inventoryList'); inventory.innerHTML = '';
+      if (!claims.length) inventory.textContent = 'Todavía no tienes recompensas especiales.';
+      for (const claim of claims) {
+        const ticket = ticketByReward.get(claim.reward_code), row = document.createElement('div'); row.className = 'account-row';
+        const name = document.createElement('strong'); name.textContent = SPECIAL_REWARDS[claim.reward_code] || 'Recompensa especial';
+        const action = document.createElement('button'); action.className = 'small-action';
+        action.textContent = ticket ? (ticket.status === 'redeemed' ? 'Canjeada' : 'Ticket abierto') : 'Solicitar canje'; action.disabled = !!ticket;
+        action.onclick = () => openRedemptionTicket(claim.reward_code); row.append(name, action); inventory.appendChild(row);
+      }
+      const ticketBox = document.getElementById('myTickets'); ticketBox.innerHTML = '';
+      if (!tickets.length) ticketBox.textContent = 'Aún no has solicitado ningún canje.';
+      for (const ticket of tickets) {
+        const row = document.createElement('div'); row.className = 'account-row';
+        const label = document.createElement('span'); label.textContent = `${SPECIAL_REWARDS[ticket.reward_code] || 'Recompensa'} · ${new Date(ticket.created_at).toLocaleDateString()}`;
+        const status = document.createElement('strong'); status.textContent = ticket.status === 'redeemed' ? 'Canjeada' : ticket.status === 'approved' ? 'Aprobada' : 'Pendiente';
+        row.append(label, status); ticketBox.appendChild(row);
+      }
+    }
+
+    async function openRedemptionTicket(rewardCode) {
+      if (!confirm('¿Quieres abrir una solicitud para canjear esta recompensa?')) return;
+      const { error } = await supabaseClient.rpc('open_redemption_ticket', { p_reward_code: rewardCode });
+      if (error) { alert(error.message || 'No se pudo abrir el ticket.'); return; }
+      alert('¡Solicitud enviada! El equipo podrá verificar que reclamaste esta recompensa.'); await loadInventoryAndTickets();
+    }
+
+    async function loadAdminTickets() {
+      const panel = document.getElementById('adminPanel'); panel.classList.remove('hidden');
+      const box = document.getElementById('adminTickets');
+      const { data: tickets, error } = await supabaseClient.from('redemption_tickets')
+        .select('id, user_id, reward_code, status, created_at').order('created_at', { ascending: false }).limit(100);
+      if (error) { box.textContent = 'No se pudieron cargar los tickets. Revisa los permisos de administrador.'; return; }
+      box.innerHTML = ''; if (!tickets?.length) { box.textContent = 'No hay tickets todavía.'; return; }
+      for (const ticket of tickets) {
+        const item = document.createElement('div'); item.className = 'admin-ticket';
+        const title = document.createElement('strong'); title.textContent = `${SPECIAL_REWARDS[ticket.reward_code] || 'Recompensa'} · ${ticket.status}`;
+        const meta = document.createElement('p'); meta.className = 'account-note'; meta.textContent = `Usuario: ${ticket.user_id} · ${new Date(ticket.created_at).toLocaleString()}`;
+        const button = document.createElement('button'); button.className = 'small-action'; button.textContent = ticket.status === 'redeemed' ? 'Ya canjeado' : 'Marcar como canjeado'; button.disabled = ticket.status === 'redeemed';
+        button.onclick = async () => { const { error: updateError } = await supabaseClient.from('redemption_tickets').update({ status: 'redeemed', redeemed_at: new Date().toISOString() }).eq('id', ticket.id); if (updateError) alert(updateError.message); else await loadAdminTickets(); };
+        item.append(title, meta, button); box.appendChild(item);
+      }
+    }
+
+    function handleImgFallback(imgEl, emoji) {
+      const span = document.createElement('span');
+      span.className = 'fallback-emoji';
+      span.textContent = emoji;
+      imgEl.replaceWith(span);
+    }
+
+    function openModal(title, meta, desc) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMeta').textContent = meta;
+      document.getElementById('modalDesc').textContent = desc;
+      document.getElementById('cosmeticModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('cosmeticModal').classList.remove('open');
+    }
+
+    function closeModalBackdrop(e) {
+      if (e.target.id === 'cosmeticModal') closeModal();
+    }
+
+    setAuthMode('signin');
+    updateAuthPanels();
+    renderDailyRewards();
+    if (supabaseClient) {
+      supabaseClient.auth.onAuthStateChange(() => {
+        setTimeout(() => refreshAccount().catch(err => { document.getElementById('authMessage').textContent = err.message || 'Error cargando la cuenta.'; }), 0);
+      });
+      refreshAccount().catch(err => { document.getElementById('authMessage').textContent = err.message || 'No se pudo cargar la cuenta.'; });
+    } else {
+      document.getElementById('authMessage').textContent = 'La página ya incluye el sistema de cuentas, pero falta conectar tu proyecto Supabase.';
+    }
+  </script>
+</body>
+</html>
