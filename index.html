@@ -518,3 +518,367 @@
       color: var(--text);
       border: 1px solid #334155;
       padding: 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-equip:hover {
+      background: var(--primary);
+      color: #04101d;
+      border-color: var(--primary);
+    }
+
+    /* DISCORD & DESCARGAS */
+    .panel-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 40px;
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .panel-box h2 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .panel-box p {
+      color: var(--muted);
+      margin-bottom: 26px;
+      line-height: 1.6;
+    }
+
+    .req-list {
+      text-align: left;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      font-size: 0.9rem;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 420px;
+      width: 100%;
+      padding: 28px;
+      text-align: center;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 26px 6%;
+      color: var(--muted);
+      font-size: 0.88rem;
+      background: var(--bg-soft);
+    }
+
+    @media (max-width: 680px) {
+      header {
+        justify-content: center;
+      }
+      nav {
+        justify-content: center;
+      }
+      .hero-logo {
+        width: 104px;
+        height: 104px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR -->
+  <header>
+    <div class="brand" onclick="showView('inicio')">
+      <img src="logo.png" alt="NebulodLauncher" />
+      <span>NebulodLauncher</span>
+    </div>
+    <nav>
+      <button class="nav-btn active" data-view="inicio" onclick="showView('inicio')">Inicio</button>
+      <button class="nav-btn" data-view="funciones" onclick="showView('funciones')">Funciones</button>
+      <button class="nav-btn" data-view="cosmeticos" onclick="showView('cosmeticos')">Cosméticos</button>
+      <button class="nav-btn" data-view="discord" onclick="showView('discord')">Discord</button>
+      <button class="nav-cta" onclick="showView('descargar')">Descargar</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- VISTA 1: INICIO -->
+    <section id="view-inicio" class="view active">
+      <div class="hero">
+        <div class="hero-logo-wrap">
+          <img src="logo.png" alt="Logo Grande NebulodLauncher" class="hero-logo" />
+        </div>
+        <div class="pill">✦ Lanzamiento Oficial v1.0</div>
+        <h1>Domina cada partida con <span>NebulodLauncher</span></h1>
+        <p>
+          Cliente optimizado para Minecraft con mayor rendimiento, mods esenciales listos para jugar y cosméticos visuales exclusivos para destacar en tus servidores.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="showView('descargar')">↓ Descargar Launcher</button>
+          <button class="btn-outline" onclick="showView('cosmeticos')">Ver Cosméticos</button>
+          <button class="btn-discord" onclick="showView('discord')">Unirse a Discord</button>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat-box">
+            <strong>+FPS</strong>
+            <span>Optimización de recursos</span>
+          </div>
+          <div class="stat-box">
+            <strong>Cosméticos</strong>
+            <span>Catálogo en expansión</span>
+          </div>
+          <div class="stat-box">
+            <strong>Seguro</strong>
+            <span>Login oficial Microsoft</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 2: FUNCIONES -->
+    <section id="view-funciones" class="view">
+      <div class="container">
+        <div class="section-head">
+          <h2>Funciones Principales</h2>
+          <p>Todo lo que necesitas en un cliente limpio, rápido y sin configuraciones complicadas.</p>
+        </div>
+        <div class="grid-3">
+          <div class="feature-card">
+            <div class="icon-box">⚡</div>
+            <h3>Boost de FPS</h3>
+            <p>Ajustes inteligentes de memoria y renderizado para mantener partidas estables en PvP, Survival y minijuegos.</p>
+          </div>
+          <div class="feature-card">
+            <div class="icon-box">🧩</div>
+            <h3>Mods Integrados</h3>
+            <p>ToggleSprint, Keystrokes, ArmorStatus, Zoom y más utilidades listas desde el primer inicio.</p>
+          </div>
+          <div class="feature-card">
+            <div class="icon-box">🎨</div>
+            <h3>Personalización Visual</h3>
+            <p>Equipa capas, alas y bandanas visibles para otros jugadores que utilicen NebulodLauncher.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 3: COSMÉTICOS (INTERFAZ DEDICADA) -->
+    <section id="view-cosmeticos" class="view">
+      <div class="container">
+        <div class="cosmetics-banner">
+          <div>
+            <h2>Catálogo de Cosméticos</h2>
+            <p>Explora los accesorios visuales disponibles en el launcher. Filtra por categoría y revisa cada diseño antes de equiparlo.</p>
+          </div>
+          <button class="btn-primary" onclick="showView('descargar')">Usar en el Launcher</button>
+        </div>
+
+        <div class="filter-tabs">
+          <button class="filter-btn active" onclick="filterCosmetics('todos', this)">Todos</button>
+          <button class="filter-btn" onclick="filterCosmetics('alas', this)">Alas</button>
+          <button class="filter-btn" onclick="filterCosmetics('bandanas', this)">Bandanas</button>
+          <button class="filter-btn" onclick="filterCosmetics('capas', this)">Capas</button>
+        </div>
+
+        <div class="cosmetics-grid" id="cosmeticsGrid">
+          <!-- Alas -->
+          <article class="cosmetic-card" data-cat="alas">
+            <div class="cosmetic-stage">
+              <span class="tag-rarity rarity-legendary">Legendario</span>
+              <span class="tag-price">GRATIS</span>
+              <img src="alas.png" alt="Alas Nebulosa" onerror="handleImgFallback(this, '🦋')" />
+            </div>
+            <div class="cosmetic-info">
+              <div>
+                <h3>Alas Nebulosa</h3>
+                <p>Alas de energía celeste con estela suave al moverte por el mapa.</p>
+              </div>
+              <button class="btn-equip" onclick="openModal('Alas Nebulosa', 'Legendario • Gratis', 'Alas de energía celeste con estela suave al moverte por el mapa.')">Ver detalle</button>
+            </div>
+          </article>
+
+          <!-- Bandana -->
+          <article class="cosmetic-card" data-cat="bandanas">
+            <div class="cosmetic-stage">
+              <span class="tag-rarity rarity-epic">Épico</span>
+              <span class="tag-price">GRATIS</span>
+              <img src="bandana.png" alt="Bandana Shadow" onerror="handleImgFallback(this, '🎭')" />
+            </div>
+            <div class="cosmetic-info">
+              <div>
+                <h3>Bandana Shadow</h3>
+                <p>Detalle táctico frontal ideal para combates intensos y clips de PvP.</p>
+              </div>
+              <button class="btn-equip" onclick="openModal('Bandana Shadow', 'Épico • Gratis', 'Detalle táctico frontal ideal para combates intensos y clips de PvP.')">Ver detalle</button>
+            </div>
+          </article>
+
+          <!-- Capa -->
+          <article class="cosmetic-card" data-cat="capas">
+            <div class="cosmetic-stage">
+              <span class="tag-rarity rarity-rare">Raro</span>
+              <span class="tag-price">GRATIS</span>
+              <img src="capa.png" alt="Capa Horizon" onerror="handleImgFallback(this, '🧥')" />
+            </div>
+            <div class="cosmetic-info">
+              <div>
+                <h3>Capa Horizon</h3>
+                <p>Capa limpia con tonos azul noche y borde brillante en movimiento.</p>
+              </div>
+              <button class="btn-equip" onclick="openModal('Capa Horizon', 'Raro • Gratis', 'Capa limpia con tonos azul noche y borde brillante en movimiento.')">Ver detalle</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 4: DISCORD -->
+    <section id="view-discord" class="view">
+      <div class="container">
+        <div class="panel-box">
+          <div class="hero-logo-wrap">
+            <img src="logo.png" alt="NebulodLauncher" class="hero-logo" />
+          </div>
+          <h2>Comunidad Oficial en Discord</h2>
+          <p>
+            Entra al servidor de NebulodLauncher para recibir parches, reportar errores, sugerir nuevos cosméticos y jugar con la comunidad.
+          </p>
+          <!-- REEMPLAZA "#" CON TU INVITACIÓN DE DISCORD -->
+          <a href="#" target="_blank" rel="noopener" class="btn-discord">Entrar al Servidor de Discord</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 5: DESCARGAR -->
+    <section id="view-descargar" class="view">
+      <div class="container">
+        <div class="panel-box">
+          <div class="hero-logo-wrap">
+            <img src="logo.png" alt="NebulodLauncher" class="hero-logo" />
+          </div>
+          <h2>Descargar NebulodLauncher</h2>
+          <p>
+            Instala la versión más reciente y empieza a jugar en segundos. Cuando publiques tu instalador en GitHub Releases, pega el enlace directo en el botón de abajo.
+          </p>
+          <!-- REEMPLAZA "#" CON EL ENLACE DE TU INSTALADOR EN RELEASES -->
+          <a href="#" class="btn-primary">↓ Descargar Instalador (v1.0)</a>
+
+          <div class="req-list">
+            <div><strong>Sistema:</strong> Windows 10 / 11 (64-bit)</div>
+            <div><strong>Java:</strong> Compatible con Java 17 / 21</div>
+            <div><strong>Cuenta:</strong> Sesión oficial de Minecraft</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DE COSMÉTICO -->
+  <div class="modal-backdrop" id="cosmeticModal" onclick="closeModalBackdrop(event)">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <h3 id="modalTitle" style="font-size: 1.4rem; margin-bottom: 6px;"></h3>
+      <div id="modalMeta" style="color: var(--primary); font-size: 0.9rem; font-weight: 700; margin-bottom: 14px;"></div>
+      <p id="modalDesc" style="color: var(--muted); font-size: 0.95rem; margin-bottom: 22px; line-height: 1.5;"></p>
+      <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="closeModal(); showView('descargar');">
+        Abrir en el Launcher
+      </button>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 NebulodLauncher • Sitio oficial del proyecto. No afiliado a Mojang AB ni Microsoft.</p>
+  </footer>
+
+  <script>
+    function showView(viewName) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('view-' + viewName);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewName);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterCosmetics(category, btnEl) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      document.querySelectorAll('.cosmetic-card').forEach(card => {
+        const match = category === 'todos' || card.dataset.cat === category;
+        card.style.display = match ? 'flex' : 'none';
+      });
+    }
+
+    function handleImgFallback(imgEl, emoji) {
+      const span = document.createElement('span');
+      span.className = 'fallback-emoji';
+      span.textContent = emoji;
+      imgEl.replaceWith(span);
+    }
+
+    function openModal(title, meta, desc) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMeta').textContent = meta;
+      document.getElementById('modalDesc').textContent = desc;
+      document.getElementById('cosmeticModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('cosmeticModal').classList.remove('open');
+    }
+
+    function closeModalBackdrop(e) {
+      if (e.target.id === 'cosmeticModal') closeModal();
+    }
+  </script>
+</body>
+</html>
